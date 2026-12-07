@@ -39,6 +39,7 @@ A clean Home Assistant dashboard for **Neff kitchen appliances** (oven, dishwash
 **Hob**
 - Status, on/off, child lock
 - Kitchen timer buttons: 5 / 10 / 15 / 20 / 30 min and off
+- **Gentle boil:** reminds you to preheat the pot for 2 min on level 4 and then switch to level 8 – via push notification and the hob's own kitchen timer
 
 Every start button asks for confirmation and is hidden while a program is already running.
 
@@ -69,6 +70,8 @@ Every start button asks for confirmation and is hidden while a program is alread
 - Neff rejects options a program doesn't support (e.g. *fast preheat* with the pizza setting → `SDK.Error.UnsupportedOption`). Just remove the option from the script.
 - The **cavity temperature** is only reported while the oven is on. The dashboard therefore hides it when the oven is off.
 - Home Connect uses **seconds** for duration, delayed start and timers.
+- **Power levels can't be controlled remotely.** Home Connect blocks switching on cooking zones and setting power levels – a safety rule, not a bug. "Gentle boil" therefore only sets the timer and sends you the prompts; you change the levels by hand. In the script `kochfeld_sanft_ankochen`, replace `notify.notify` with your phone (e.g. `notify.mobile_app_iphone`). Duration and levels can be adjusted when calling it; long-press the button to cancel.
+- **Why heat gently?** If a pot heats up too fast, its base expands unevenly, the pot rattles and can leave marks on the glass.
 
 ## Support
 

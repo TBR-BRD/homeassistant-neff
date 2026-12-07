@@ -144,3 +144,63 @@ geschirrspuler_maschinenpflege:
       affects_to: active_program
       program: dishcare_dishwasher_program_machine_care
   mode: single
+kochfeld_sanft_ankochen:
+  # Topf erst 2 min auf Stufe 4 vorwärmen, dann auf Stufe 8 zum Kochen bringen.
+  # Grund: zu schnelles Aufheizen verzieht den Topfboden → Topf klappert, Abdrücke auf dem Glas.
+  # Die Kochstufen selbst kann Home Connect NICHT setzen (API-Sperre) – du stellst sie von Hand,
+  # das Skript sagt dir, wann. Der Kurzzeitwecker des Kochfelds piept zusätzlich am Gerät.
+  # Benachrichtigung: notify.notify durch dein Handy ersetzen, z. B. notify.mobile_app_iphone.
+  alias: Kochfeld sanft ankochen
+  icon: mdi:pot-steam-outline
+  mode: restart
+  fields:
+    dauer:
+      name: Vorwärmzeit
+      description: Sekunden auf der ersten Stufe
+      default: 120
+      selector:
+        number:
+          min: 30
+          max: 600
+          step: 10
+          unit_of_measurement: s
+    stufe_start:
+      name: Startstufe
+      default: 4
+      selector:
+        number: {min: 1, max: 9}
+    stufe_ziel:
+      name: Zielstufe
+      default: 8
+      selector:
+        number: {min: 1, max: 9}
+  variables:
+    benachrichtigung: notify.notify
+    sekunden: '{{ dauer | default(120) | int }}'
+    start: '{{ stufe_start | default(4) | int }}'
+    ziel: '{{ stufe_ziel | default(8) | int }}'
+  sequence:
+  - action: number.set_value
+    continue_on_error: true
+    target:
+      entity_id: number.kochfeld_wecker
+    data:
+      value: '{{ sekunden }}'
+  - action: '{{ benachrichtigung }}'
+    continue_on_error: true
+    data:
+      title: 🍲 Sanft ankochen
+      message: 'Stufe {{ start }} einstellen – in {{ (sekunden / 60) | round(1) | replace(''.0'','''') }} min kommt Stufe {{ ziel }}.'
+      data:
+        tag: kochfeld_sanft_ankochen
+  - delay:
+      seconds: '{{ sekunden }}'
+  - action: '{{ benachrichtigung }}'
+    continue_on_error: true
+    data:
+      title: 🔥 Jetzt Stufe {{ ziel }}
+      message: Topf ist vorgewärmt – jetzt auf Stufe {{ ziel }} stellen und zum Kochen bringen.
+      data:
+        tag: kochfeld_sanft_ankochen
+        push:
+          interruption-level: time-sensitive
