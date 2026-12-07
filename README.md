@@ -37,6 +37,7 @@ Ein schönes, deutschsprachiges Home-Assistant-Dashboard für **Neff-Küchenger�
 **Kochfeld**
 - Zustand, Ein/Aus, Kindersicherung
 - Kurzzeitwecker-Buttons: 5 / 10 / 15 / 20 / 30 min und Aus
+- **Sanft ankochen:** erinnert dich, den Topf erst 2 min auf Stufe 4 vorzuwärmen und dann auf Stufe 8 zu stellen – per Push-Nachricht und Kurzzeitwecker am Kochfeld
 
 Alle Start-Buttons fragen vorher nach und sind ausgeblendet, solange schon ein Programm läuft.
 
@@ -67,6 +68,8 @@ Alle Start-Buttons fragen vorher nach und sind ausgeblendet, solange schon ein P
 - Neff lehnt Optionen ab, die ein Programm nicht unterstützt (z. B. *Schnellaufheizen* bei der Pizzastufe → `SDK.Error.UnsupportedOption`). Dann die Option im Skript weglassen.
 - Die **Garraumtemperatur** wird nur gemeldet, solange der Ofen an ist. Im ausgeschalteten Zustand blendet das Dashboard den Wert deshalb aus.
 - Dauer, Startvorwahl und Wecker rechnet Home Connect in **Sekunden**.
+- **Kochstufen lassen sich nicht fernsteuern.** Home Connect sperrt das Einschalten von Kochzonen und das Setzen von Leistungsstufen – das ist eine Sicherheitsvorgabe, kein Fehler. „Sanft ankochen“ setzt deshalb nur den Wecker und schickt dir die Hinweise; die Stufen stellst du von Hand. Im Skript `kochfeld_sanft_ankochen` `notify.notify` durch dein Handy ersetzen (z. B. `notify.mobile_app_iphone`). Dauer und Stufen lassen sich beim Aufruf anpassen; lange drücken auf den Button bricht ab.
+- **Warum sanft ankochen?** Wird ein Topf zu schnell erhitzt, dehnt sich der Boden ungleich aus, der Topf klappert und kann Abdrücke auf dem Glas hinterlassen.
 
 ## Unterstützen
 

@@ -892,3 +892,25 @@ views:
           value: 0
       grid_options:
         columns: 6
+  - type: grid
+    cards:
+    - type: heading
+      heading: Kochhilfe
+      icon: mdi:pot-steam-outline
+    - type: custom:mushroom-template-card
+      entity: script.kochfeld_sanft_ankochen
+      primary: Sanft ankochen
+      secondary: '{% if is_state(entity,''on'') %}Läuft – Stufe 4, gleich kommt Stufe 8 · Halten = Abbrechen{% else %}2 min Stufe 4, dann Stufe 8{% endif %}'
+      icon: mdi:pot-steam-outline
+      icon_color: '{{ ''deep-orange'' if is_state(entity,''on'') else ''blue'' }}'
+      fill_container: true
+      tap_action:
+        action: perform-action
+        perform_action: script.kochfeld_sanft_ankochen
+      hold_action:
+        action: perform-action
+        perform_action: script.turn_off
+        target:
+          entity_id: script.kochfeld_sanft_ankochen
+      grid_options:
+        columns: full
